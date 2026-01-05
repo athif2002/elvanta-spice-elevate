@@ -63,22 +63,22 @@ export default function HeroSection() {
             </Button>
           </div>
         </div>
+      </div>
 
-        {/* Scroll Indicator */}
-        <div 
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-fade-in"
-          style={{ animationDelay: '1s' }}
+      {/* Scroll Indicator */}
+      <div 
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-fade-in"
+        style={{ animationDelay: '1s' }}
+      >
+        <a
+          href="#products"
+          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
         >
-          <a
-            href="#products"
-            className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <span className="text-sm font-medium">Discover More</span>
-            <div className="animate-float">
-              <ArrowDown size={20} />
-            </div>
-          </a>
-        </div>
+          <span className="text-sm font-medium">Discover More</span>
+          <div className="animate-float">
+            <ArrowDown size={20} />
+          </div>
+        </a>
       </div>
     </section>
   );
