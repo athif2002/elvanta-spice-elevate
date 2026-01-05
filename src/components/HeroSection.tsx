@@ -67,7 +67,7 @@ export default function HeroSection() {
 
       {/* Scroll Indicator */}
       <div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-fade-in"
+        className="absolute bottom-8 inset-x-0 z-10 flex justify-center animate-fade-in"
         style={{ animationDelay: '1s' }}
       >
         <a
