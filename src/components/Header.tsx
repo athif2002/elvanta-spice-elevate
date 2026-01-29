@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import logo from '@/assets/logo1.jpg';
+import logo from '@/assets/logo_transparent.png';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
