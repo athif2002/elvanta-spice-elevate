@@ -1,4 +1,5 @@
 import { Instagram, Linkedin, Phone } from 'lucide-react';
+import logo from '@/assets/logo.jpg';
 
 const footerLinks = [
   { href: '#home', label: 'Home' },
@@ -20,11 +21,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <a href="#home" className="flex items-center gap-2 mb-4">
-              <span className="font-serif text-2xl font-bold tracking-tight">
-                Elvanta
-              </span>
-              <span className="font-serif text-lg opacity-80">Spices</span>
+            <a href="#home" className="flex items-center mb-4">
+              <img src={logo} alt="Elvanta Spices" className="h-12 w-auto brightness-0 invert" />
             </a>
             <p className="text-primary-foreground/70 leading-relaxed max-w-sm">
               Bringing nature's finest flavors directly to your kitchen. 
