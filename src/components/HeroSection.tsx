@@ -71,7 +71,7 @@ export default function HeroSection() {
         style={{ animationDelay: '1s' }}
       >
         <a
-          href="#showcase"
+          href="#products"
           className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
         >
           <span className="text-sm font-medium">Discover More</span>
