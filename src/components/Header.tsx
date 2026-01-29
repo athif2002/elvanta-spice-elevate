@@ -55,11 +55,12 @@ export default function Header() {
             ))}
           </ul>
 
-          {/* Desktop CTA */}
           <div className="hidden md:block">
-            <Button variant="hero" size="default">
-              Get in Touch
-            </Button>
+            <a href="#contact">
+              <Button variant="hero" size="default">
+                Get in Touch
+              </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -88,9 +89,11 @@ export default function Header() {
                 </li>
               ))}
               <li className="pt-2">
-                <Button variant="hero" size="default" className="w-full">
-                  Get in Touch
-                </Button>
+                <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button variant="hero" size="default" className="w-full">
+                    Get in Touch
+                  </Button>
+                </a>
               </li>
             </ul>
           </div>
