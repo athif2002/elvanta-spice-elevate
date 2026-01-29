@@ -14,6 +14,12 @@ const products = [
     isAvailable: true,
   },
   {
+    name: 'Black Pepper',
+    description: 'Bold, pungent peppercorns that bring heat and depth to any dish.',
+    image: pepperImage,
+    isAvailable: true,
+  },
+  {
     name: 'Ceylon Cinnamon',
     description: 'True cinnamon with delicate, sweet notes. Perfect for both sweet and savory dishes.',
     image: cinnamonImage,
@@ -23,12 +29,6 @@ const products = [
     name: 'Whole Cloves',
     description: 'Intensely aromatic cloves, hand-picked for maximum flavor and fragrance.',
     image: clovesImage,
-    isAvailable: false,
-  },
-  {
-    name: 'Black Pepper',
-    description: 'Bold, pungent peppercorns that bring heat and depth to any dish.',
-    image: pepperImage,
     isAvailable: false,
   },
 ];
