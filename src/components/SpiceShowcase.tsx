@@ -12,6 +12,11 @@ import card1 from '@/assets/card1.jpg';
 import card2 from '@/assets/card2.png';
 import card3 from '@/assets/card3.png';
 import card4 from '@/assets/card4.png';
+import p1 from '@/assets/p1.png';
+import p2 from '@/assets/p2.png';
+import p3 from '@/assets/p3.png';
+import p4 from '@/assets/p4.png';
+import p5 from '@/assets/p5.png';
 
 interface SpiceCollection {
   id: string;
@@ -46,10 +51,11 @@ const spiceCollections: SpiceCollection[] = [
     subtitle: 'The King of Spices',
     description: 'Bold, pungent peppercorns with an unmistakable aroma. Sourced from the finest pepper vines for maximum flavor.',
     images: [
-      { src: card4, alt: 'Single Origin Pepper' },
-      { src: card2, alt: 'Fresh Pepper Harvest' },
-      { src: card1, alt: 'Premium Black Peppercorns' },
-      { src: card3, alt: 'Aromatic Pepper Close-up' },
+      { src: p1, alt: 'Premium Black Peppercorns' },
+      { src: p2, alt: 'Fresh Pepper Harvest' },
+      { src: p3, alt: 'Single Origin Pepper' },
+      { src: p4, alt: 'Aromatic Pepper Close-up' },
+      { src: p5, alt: 'Black Pepper Selection' },
     ],
     features: [
       { icon: '🔥', title: 'Bold Flavor', description: 'Intense heat with complex flavor notes' },
