@@ -178,9 +178,9 @@ export default function SpiceShowcase() {
                 ))}
               </CarouselContent>
               
-              {/* Navigation Arrows */}
-              <CarouselPrevious className="left-4 bg-background/80 backdrop-blur-sm border-0 shadow-lg hover:bg-background" />
-              <CarouselNext className="right-4 bg-background/80 backdrop-blur-sm border-0 shadow-lg hover:bg-background" />
+              {/* Navigation Arrows - Hidden on mobile, dots are used instead */}
+              <CarouselPrevious className="hidden sm:flex left-4 bg-background/80 backdrop-blur-sm border-0 shadow-lg hover:bg-background" />
+              <CarouselNext className="hidden sm:flex right-4 bg-background/80 backdrop-blur-sm border-0 shadow-lg hover:bg-background" />
             </Carousel>
 
             {/* Dot Indicators */}
