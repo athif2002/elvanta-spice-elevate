@@ -29,9 +29,9 @@ const spiceCollections: SpiceCollection[] = [
     subtitle: 'The Queen of Spices',
     description: 'Each pod is carefully selected for its vibrant green color, intense aroma, and exceptional flavor profile that defines true quality.',
     images: [
-      { src: card1, alt: 'Premium Green Cardamom Pods' },
-      { src: card2, alt: 'Handpicked Cardamom Selection' },
       { src: card4, alt: 'Fresh Cardamom Harvest' },
+      { src: card2, alt: 'Handpicked Cardamom Selection' },
+      { src: card1, alt: 'Premium Green Cardamom Pods' },
       { src: card3, alt: 'Aromatic Cardamom Close-up' },
     ],
     features: [
@@ -46,9 +46,9 @@ const spiceCollections: SpiceCollection[] = [
     subtitle: 'The King of Spices',
     description: 'Bold, pungent peppercorns with an unmistakable aroma. Sourced from the finest pepper vines for maximum flavor.',
     images: [
-      { src: card1, alt: 'Premium Black Peppercorns' },
-      { src: card2, alt: 'Fresh Pepper Harvest' },
       { src: card4, alt: 'Single Origin Pepper' },
+      { src: card2, alt: 'Fresh Pepper Harvest' },
+      { src: card1, alt: 'Premium Black Peppercorns' },
       { src: card3, alt: 'Aromatic Pepper Close-up' },
     ],
     features: [
