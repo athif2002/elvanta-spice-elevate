@@ -98,7 +98,7 @@ export default function SpiceShowcase() {
   }, [activeSpice, api]);
 
   return (
-    <section className="py-24 lg:py-32 bg-cream">
+    <section id="showcase" className="py-24 lg:py-32 bg-cream">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Tab Buttons */}
         <div className="flex justify-center gap-2 mb-12">
