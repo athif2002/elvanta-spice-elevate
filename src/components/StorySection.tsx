@@ -1,6 +1,6 @@
 "use client";
 
-import storyImage from '@/assets/story-farm.jpg';
+import storyImage from '@/assets/hill.jpg';
 
 export default function StorySection() {
   return (
