@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import logo from '@/assets/logo.jpg';
+import logo from '@/assets/logo1.jpg';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
@@ -36,7 +36,7 @@ export default function Header() {
         <nav className="flex items-center justify-between">
           {/* Logo */}
           <a href="#home" className="flex items-center">
-            <img src={logo} alt="Elvanta Spices" className="h-12 w-auto" />
+            <img src={logo} alt="Elvanta Spices" className="h-16 w-auto" />
           </a>
 
           {/* Desktop Navigation */}
