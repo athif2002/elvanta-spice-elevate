@@ -1,119 +1,97 @@
 
 
-## Problem
-Adding separate image-heavy showcase sections for each spice (Cardamom, Black Pepper, etc.) will create a cluttered, repetitive page layout.
+## Slideshow Layout for Spice Showcase
 
-## Recommended Solutions
-
-### Option A: Tabbed/Interactive Product Gallery (Recommended)
-Create a single unified "Featured Products" section with tabs or buttons to switch between spices:
-
-```text
-┌─────────────────────────────────────────────────┐
-│           Featured Products                      │
-│                                                  │
-│   [Cardamom]  [Black Pepper]  [Cinnamon]        │
-│                                                  │
-│   ┌─────────────┬───────┬───────┐               │
-│   │             │       │       │               │
-│   │  Large Img  │ Img 2 │ Img 3 │               │
-│   │             │       │       │               │
-│   ├─────────────┴───────┴───────┤               │
-│   │       Image 4 (wide)        │               │
-│   └─────────────────────────────┘               │
-│                                                  │
-│   Features: Natural | Hand-Selected | Premium   │
-└─────────────────────────────────────────────────┘
-```
-
-**Benefits:**
-- Single section, no repetition
-- Users can explore products they're interested in
-- Keeps page clean and focused
-- Easy to add more spices later
-
-### Option B: Carousel/Slider
-Convert the current showcase into a carousel that cycles through different spice collections:
-
-```text
-┌─────────────────────────────────────────────────┐
-│      ← [Cardamom Collection]  →                 │
-│                                                  │
-│   ┌─────────────────────────────┐               │
-│   │     Masonry Grid Images     │               │
-│   └─────────────────────────────┘               │
-│                                                  │
-│            ● ○ ○ ○  (dots)                      │
-└─────────────────────────────────────────────────┘
-```
-
-### Option C: Consolidated Visual Gallery
-Remove individual showcase sections entirely. Instead, enhance the existing ProductsSection with expandable image galleries:
-
-- Click on a product card → reveals detailed image gallery
-- Keeps the main page streamlined
-- Shows depth only when users want it
+Redesigning the SpiceShowcase section with a split-screen layout: product name/description on the left and a photo slideshow on the right.
 
 ---
 
-## My Recommendation: Option A (Tabbed Gallery)
+## New Design Layout
 
-This approach:
-1. **Avoids clutter** - One section handles all spice showcases
-2. **Scales well** - Easy to add more spices (cloves, cinnamon) later
-3. **Engages users** - Interactive tabs encourage exploration
-4. **Maintains design quality** - Keeps the beautiful masonry layout
+```text
+┌────────────────────────────────────────────────────────────────────┐
+│                                                                    │
+│   [Cardamom]  [Black Pepper]  [Cinnamon]   <- Tab buttons         │
+│                                                                    │
+├─────────────────────────┬──────────────────────────────────────────┤
+│                         │                                          │
+│   The Queen of Spices   │    ┌────────────────────────────────┐   │
+│                         │    │                                │   │
+│   Our Premium           │    │         [Image 1]              │   │
+│   Cardamom              │    │                                │   │
+│                         │    │         ← slideshow →          │   │
+│   Description text      │    │                                │   │
+│   goes here...          │    └────────────────────────────────┘   │
+│                         │                                          │
+│   ✓ 100% Natural        │           ● ● ○ ○  (dots)               │
+│   ✓ Hand-Selected       │                                          │
+│   ✓ Highland Grown      │                                          │
+│                         │                                          │
+└─────────────────────────┴──────────────────────────────────────────┘
+```
+
+---
+
+## Benefits
+
+- Clean two-column layout separates information from visuals
+- Slideshow allows users to browse through product images at their pace
+- Product details are always visible while browsing photos
+- Works well on both desktop (side-by-side) and mobile (stacked)
+- Leverages existing Carousel component (Embla) already in the project
 
 ---
 
 ## Technical Implementation
 
-### Changes Overview
+### File Changes
 
 | File | Action |
 |------|--------|
-| `src/components/CardamomShowcase.tsx` | Rename to `SpiceShowcase.tsx` and refactor to support multiple spices with tabs |
-| `src/pages/Index.tsx` | Update import to use new component name |
+| `src/components/SpiceShowcase.tsx` | Refactor to new split-screen layout with carousel |
 
-### New Component Structure
+### New Layout Structure
 
-The refactored `SpiceShowcase.tsx` will include:
+1. **Container**: Two-column grid on desktop, stacked on mobile
+2. **Left Column**: Product name, subtitle, description, and feature list
+3. **Right Column**: Image carousel with navigation arrows and dot indicators
+4. **Tab Navigation**: Keep existing tabs at the top to switch between spices
 
-1. **Tab buttons** for switching between spices (Cardamom, Black Pepper, etc.)
-2. **Dynamic image grid** that changes based on selected tab
-3. **Spice-specific features** that update with each selection
-4. **Smooth transitions** between spice collections
+### Components Used
 
-### Data Structure
+- Existing `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` from `@/components/ui/carousel`
+- Tailwind CSS grid for responsive layout
+- Embla Carousel API for dot indicators (current slide tracking)
+
+### Key Features
+
+- **Auto-sizing images**: Each image fills the carousel container with proper aspect ratio
+- **Navigation arrows**: Styled to match the site's aesthetic
+- **Dot indicators**: Show current position in the slideshow
+- **Smooth transitions**: Fade/slide animations when changing images
+- **Responsive**: Stacks vertically on mobile, side-by-side on desktop
+
+### Data Structure (unchanged)
 
 ```typescript
 const spiceCollections = {
   cardamom: {
     title: "Our Premium Cardamom",
     subtitle: "The Queen of Spices",
+    description: "...",
     images: [card1, card2, card3, card4],
-    features: ["100% Natural", "Hand-Selected", "Highland Grown"]
-  },
-  blackPepper: {
-    title: "Premium Black Pepper",
-    subtitle: "The King of Spices", 
-    images: [pepper1, pepper2, pepper3, pepper4],
-    features: ["Bold Flavor", "Freshly Ground", "Single Origin"]
+    features: [...]
   }
 }
 ```
 
-### UI Components Used
-- Tailwind CSS for styling
-- React `useState` for tab management
-- Existing animation classes for smooth transitions
-
 ---
 
-## Next Steps After Implementation
+## Responsive Behavior
 
-Once you upload the black pepper images (pepper1, pepper2, etc.), I can:
-1. Add them to the spice collections
-2. Create appropriate alt text and features for black pepper
-3. Style the tabs to match your brand
+| Screen Size | Layout |
+|-------------|--------|
+| Desktop (lg+) | Side-by-side: text left, slideshow right |
+| Tablet (md) | Side-by-side with smaller proportions |
+| Mobile (sm) | Stacked: slideshow on top, text below |
 
