@@ -7,6 +7,7 @@ import logo from '@/assets/logo1.jpg';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
+  { href: '#showcase', label: 'Showcase' },
   { href: '#products', label: 'Products' },
   { href: '#story', label: 'Our Story' },
   { href: '#contact', label: 'Contact' },
