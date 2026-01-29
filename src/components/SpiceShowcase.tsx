@@ -31,8 +31,8 @@ const spiceCollections: SpiceCollection[] = [
     images: [
       { src: card1, alt: 'Premium Green Cardamom Pods' },
       { src: card2, alt: 'Handpicked Cardamom Selection' },
-      { src: card3, alt: 'Aromatic Cardamom Close-up' },
       { src: card4, alt: 'Fresh Cardamom Harvest' },
+      { src: card3, alt: 'Aromatic Cardamom Close-up' },
     ],
     features: [
       { icon: '🌿', title: '100% Natural', description: 'No additives, preservatives, or artificial colors' },
@@ -48,8 +48,8 @@ const spiceCollections: SpiceCollection[] = [
     images: [
       { src: card1, alt: 'Premium Black Peppercorns' },
       { src: card2, alt: 'Fresh Pepper Harvest' },
-      { src: card3, alt: 'Aromatic Pepper Close-up' },
       { src: card4, alt: 'Single Origin Pepper' },
+      { src: card3, alt: 'Aromatic Pepper Close-up' },
     ],
     features: [
       { icon: '🔥', title: 'Bold Flavor', description: 'Intense heat with complex flavor notes' },
