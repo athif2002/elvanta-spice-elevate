@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
+import CardamomShowcase from '@/components/CardamomShowcase';
 import ProductsSection from '@/components/ProductsSection';
 import ValueProposition from '@/components/ValueProposition';
 import StorySection from '@/components/StorySection';
@@ -14,6 +15,7 @@ export default function Index() {
         <Header />
         <main>
           <HeroSection />
+          <CardamomShowcase />
           <ProductsSection />
           <ValueProposition />
           <StorySection />
