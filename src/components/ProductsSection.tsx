@@ -35,7 +35,7 @@ const products = [
 
 export default function ProductsSection() {
   return (
-    <section id="products" className="py-24 lg:py-32 bg-gradient-hero">
+    <section id="collection" className="py-24 lg:py-32 bg-gradient-hero">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 animate-fade-in">
