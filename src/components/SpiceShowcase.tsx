@@ -97,6 +97,17 @@ export default function SpiceShowcase() {
     }
   }, [activeSpice, api]);
 
+  // Autoplay functionality
+  useEffect(() => {
+    if (!api) return;
+    
+    const autoplayInterval = setInterval(() => {
+      api.scrollNext();
+    }, 4000);
+
+    return () => clearInterval(autoplayInterval);
+  }, [api]);
+
   return (
     <section id="products" className="py-24 lg:py-32 bg-cream">
       <div className="container mx-auto px-4 lg:px-8">
@@ -198,11 +209,6 @@ export default function SpiceShowcase() {
                 />
               ))}
             </div>
-
-            {/* Image Caption */}
-            <p className="text-center text-muted-foreground text-sm mt-4">
-              {currentCollection.images[current]?.alt}
-            </p>
           </div>
         </div>
       </div>
