@@ -37,7 +37,7 @@ export default function Header() {
         <nav className="flex items-center justify-between">
           {/* Logo */}
           <a href="#home" className="flex items-center">
-            <img src={logo} alt="Elvanta Spices" className="h-16 w-auto" />
+            <img src={logo} alt="Elvanta Spices" className="h-20 md:h-24 w-auto" />
           </a>
 
           {/* Desktop Navigation */}
