@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Mail, Send, Check, Loader2 } from 'lucide-react';
+import { Mail, Phone, Send, Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -89,10 +89,38 @@ export default function ContactSection() {
                 <div>
                   <span className="block text-sm text-muted-foreground">Email us at</span>
                   <a
-                    href="mailto:info@elvantaspices.com"
+                    href="mailto:contact@elvantaspices.com"
                     className="text-foreground font-medium hover:text-primary transition-colors"
                   >
-                    info@elvantaspices.com
+                    contact@elvantaspices.com
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary">
+                  <Phone size={20} />
+                </div>
+                <div>
+                  <span className="block text-sm text-muted-foreground">Call us at</span>
+                  <a
+                    href="tel:+16475692444"
+                    className="text-foreground font-medium hover:text-primary transition-colors"
+                  >
+                    +1 647 569 2444
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary">
+                  <Phone size={20} />
+                </div>
+                <div>
+                  <span className="block text-sm text-muted-foreground">Call us at</span>
+                  <a
+                    href="tel:+14376629568"
+                    className="text-foreground font-medium hover:text-primary transition-colors"
+                  >
+                    +1 437-662-9568
                   </a>
                 </div>
               </div>
