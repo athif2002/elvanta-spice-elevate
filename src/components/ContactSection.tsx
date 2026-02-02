@@ -1,20 +1,33 @@
 "use client";
 
 import { useState } from 'react';
-import { Mail, Phone, Send, Check, Loader2 } from 'lucide-react';
+import { Mail, Phone, Send, Check, Loader2, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
-// US/Canada phone validation: accepts formats like (123) 456-7890, 123-456-7890, 1234567890, +1 123 456 7890
-const phoneRegex = /^(\+1\s?)?(\(?\d{3}\)?[\s.-]?)?\d{3}[\s.-]?\d{4}$/;
+const countries = [
+  { code: 'US', dialCode: '+1', flag: '🇺🇸', name: 'United States' },
+  { code: 'CA', dialCode: '+1', flag: '🇨🇦', name: 'Canada' },
+];
+
+// Phone validation: 10 digits for US/Canada
+const phoneRegex = /^\d{10}$/;
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
   email: z.string().trim().email('Please enter a valid email').max(255, 'Email must be less than 255 characters'),
-  phone: z.string().trim().min(1, 'Phone number is required').regex(phoneRegex, 'Please enter a valid US/Canada phone number'),
+  phone: z.string().trim().min(1, 'Phone number is required').regex(phoneRegex, 'Please enter a valid 10-digit phone number'),
+  countryCode: z.string().min(1, 'Country is required'),
   message: z.string().trim().min(1, 'Message is required').max(1000, 'Message must be less than 1000 characters'),
 });
 
@@ -22,8 +35,8 @@ export default function ContactSection() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
-  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; message?: string }>({});
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', countryCode: 'US', message: '' });
+  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; countryCode?: string; message?: string }>({});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,16 +68,38 @@ export default function ContactSection() {
     
     setTimeout(() => {
       setIsSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', countryCode: 'US', message: '' });
     }, 3000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-    if (errors[e.target.name as keyof typeof errors]) {
-      setErrors((prev) => ({ ...prev, [e.target.name]: undefined }));
+    const { name, value } = e.target;
+    // For phone, only allow digits
+    if (name === 'phone') {
+      const digitsOnly = value.replace(/\D/g, '').slice(0, 10);
+      setFormData((prev) => ({ ...prev, phone: digitsOnly }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
+    if (errors[name as keyof typeof errors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
   };
+
+  const handleCountryChange = (value: string) => {
+    setFormData((prev) => ({ ...prev, countryCode: value }));
+    if (errors.countryCode) {
+      setErrors((prev) => ({ ...prev, countryCode: undefined }));
+    }
+  };
+
+  const formatPhoneDisplay = (phone: string) => {
+    if (phone.length <= 3) return phone;
+    if (phone.length <= 6) return `(${phone.slice(0, 3)}) ${phone.slice(3)}`;
+    return `(${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)}`;
+  };
+
+  const selectedCountry = countries.find(c => c.code === formData.countryCode) || countries[0];
 
   return (
     <section id="contact" className="py-24 lg:py-32 bg-card">
@@ -171,16 +206,43 @@ export default function ContactSection() {
                 <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
                   Phone Number
                 </label>
-                <Input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="+1 (123) 456-7890"
-                  className="h-12 bg-background border-border focus:border-primary"
-                  disabled={isSubmitting}
-                />
+                <div className="flex gap-2">
+                  <Select
+                    value={formData.countryCode}
+                    onValueChange={handleCountryChange}
+                    disabled={isSubmitting}
+                  >
+                    <SelectTrigger className="w-[120px] h-12 bg-background border-border focus:border-primary">
+                      <SelectValue>
+                        <span className="flex items-center gap-2">
+                          <span className="text-lg">{selectedCountry.flag}</span>
+                          <span className="text-sm">{selectedCountry.dialCode}</span>
+                        </span>
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      {countries.map((country) => (
+                        <SelectItem key={country.code} value={country.code}>
+                          <span className="flex items-center gap-2">
+                            <span className="text-lg">{country.flag}</span>
+                            <span>{country.name}</span>
+                            <span className="text-muted-foreground">{country.dialCode}</span>
+                          </span>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formatPhoneDisplay(formData.phone)}
+                    onChange={handleChange}
+                    placeholder="(123) 456-7890"
+                    className="flex-1 h-12 bg-background border-border focus:border-primary"
+                    disabled={isSubmitting}
+                  />
+                </div>
                 {errors.phone && <span className="text-destructive text-sm mt-1 block">{errors.phone}</span>}
               </div>
 
