@@ -21,7 +21,7 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center">
+      <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center pt-24 md:pt-16">
         <div className="max-w-4xl mx-auto animate-fade-in-up">
           {/* Badge */}
           <div 
