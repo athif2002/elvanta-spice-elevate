@@ -270,11 +270,11 @@ export default function ContactSection() {
                     onValueChange={handleCountryChange}
                     disabled={isSubmitting}
                   >
-                    <SelectTrigger className="w-[120px] h-12 bg-background border-border focus:border-primary">
+                    <SelectTrigger className="w-[100px] sm:w-[120px] h-12 bg-background border-border focus:border-primary">
                       <SelectValue>
-                        <span className="flex items-center gap-2">
-                          <span className="text-lg">{selectedCountry.flag}</span>
-                          <span className="text-sm">{selectedCountry.dialCode}</span>
+                        <span className="flex items-center gap-1 sm:gap-2">
+                          <span className="text-base sm:text-lg">{selectedCountry.flag}</span>
+                          <span className="text-xs sm:text-sm">{selectedCountry.dialCode}</span>
                         </span>
                       </SelectValue>
                     </SelectTrigger>
