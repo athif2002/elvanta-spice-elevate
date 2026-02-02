@@ -66,6 +66,13 @@ export default function ContactSection() {
 
     setIsSubmitting(true);
     
+    // Get the full phone number with country dial code
+    const selectedCountry = countries.find(c => c.code === formData.countryCode);
+    const fullPhoneNumber = `${selectedCountry?.dialCode}${formData.phone}`;
+    
+    // Log for testing - this is the number that would be sent to backend
+    console.log('Full phone number:', fullPhoneNumber);
+    
     // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1500));
     
@@ -73,7 +80,7 @@ export default function ContactSection() {
     setIsSubmitted(true);
     toast({
       title: 'Message sent!',
-      description: "We'll get back to you soon.",
+      description: `We'll contact you at ${fullPhoneNumber}`,
     });
     
     setTimeout(() => {
