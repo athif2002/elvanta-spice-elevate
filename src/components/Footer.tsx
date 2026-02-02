@@ -1,5 +1,5 @@
 import { Instagram, Linkedin, Phone, MapPin } from 'lucide-react';
-import logo from '@/assets/logo1.jpg';
+import logo from '@/assets/logo_transparent.png';
 
 const footerLinks = [
   { href: '#home', label: 'Home' },
