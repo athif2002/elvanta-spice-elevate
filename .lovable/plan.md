@@ -1,97 +1,35 @@
 
+# Fix: Properly Combine Country Dial Code with Phone Number
 
-## Slideshow Layout for Spice Showcase
+## Problem
+When submitting the contact form, the phone number is stored separately from the country dial code. The `countryCode` field stores the country identifier (like "US") but not the actual dial code (like "+1"). This means the full international phone number isn't being constructed properly for submission.
 
-Redesigning the SpiceShowcase section with a split-screen layout: product name/description on the left and a photo slideshow on the right.
+## Solution
+Combine the dial code with the phone number when the form is submitted to create a complete international phone number.
 
----
+## Changes Required
 
-## New Design Layout
+### File: `src/components/ContactSection.tsx`
 
-```text
-┌────────────────────────────────────────────────────────────────────┐
-│                                                                    │
-│   [Cardamom]  [Black Pepper]  [Cinnamon]   <- Tab buttons         │
-│                                                                    │
-├─────────────────────────┬──────────────────────────────────────────┤
-│                         │                                          │
-│   The Queen of Spices   │    ┌────────────────────────────────┐   │
-│                         │    │                                │   │
-│   Our Premium           │    │         [Image 1]              │   │
-│   Cardamom              │    │                                │   │
-│                         │    │         ← slideshow →          │   │
-│   Description text      │    │                                │   │
-│   goes here...          │    └────────────────────────────────┘   │
-│                         │                                          │
-│   ✓ 100% Natural        │           ● ● ○ ○  (dots)               │
-│   ✓ Hand-Selected       │                                          │
-│   ✓ Highland Grown      │                                          │
-│                         │                                          │
-└─────────────────────────┴──────────────────────────────────────────┘
-```
+1. **Modify the form submission logic** to construct the full phone number before sending:
+   - Look up the selected country's dial code from the countries array
+   - Combine it with the phone digits to create the full international number
+   - Example: If user selects India (+91) and enters "9876543210", the result should be "+919876543210"
 
----
+2. **Update the toast or console log** to show the properly formatted number (useful for testing)
 
-## Benefits
+## Code Change Summary
 
-- Clean two-column layout separates information from visuals
-- Slideshow allows users to browse through product images at their pace
-- Product details are always visible while browsing photos
-- Works well on both desktop (side-by-side) and mobile (stacked)
-- Leverages existing Carousel component (Embla) already in the project
-
----
-
-## Technical Implementation
-
-### File Changes
-
-| File | Action |
-|------|--------|
-| `src/components/SpiceShowcase.tsx` | Refactor to new split-screen layout with carousel |
-
-### New Layout Structure
-
-1. **Container**: Two-column grid on desktop, stacked on mobile
-2. **Left Column**: Product name, subtitle, description, and feature list
-3. **Right Column**: Image carousel with navigation arrows and dot indicators
-4. **Tab Navigation**: Keep existing tabs at the top to switch between spices
-
-### Components Used
-
-- Existing `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` from `@/components/ui/carousel`
-- Tailwind CSS grid for responsive layout
-- Embla Carousel API for dot indicators (current slide tracking)
-
-### Key Features
-
-- **Auto-sizing images**: Each image fills the carousel container with proper aspect ratio
-- **Navigation arrows**: Styled to match the site's aesthetic
-- **Dot indicators**: Show current position in the slideshow
-- **Smooth transitions**: Fade/slide animations when changing images
-- **Responsive**: Stacks vertically on mobile, side-by-side on desktop
-
-### Data Structure (unchanged)
+In the `handleSubmit` function, after validation passes, add:
 
 ```typescript
-const spiceCollections = {
-  cardamom: {
-    title: "Our Premium Cardamom",
-    subtitle: "The Queen of Spices",
-    description: "...",
-    images: [card1, card2, card3, card4],
-    features: [...]
-  }
-}
+// Get the full phone number with country dial code
+const selectedCountry = countries.find(c => c.code === formData.countryCode);
+const fullPhoneNumber = `${selectedCountry?.dialCode}${formData.phone}`;
+
+// Now fullPhoneNumber = "+919876543210" for India
+// This is what should be sent to your backend
 ```
 
----
-
-## Responsive Behavior
-
-| Screen Size | Layout |
-|-------------|--------|
-| Desktop (lg+) | Side-by-side: text left, slideshow right |
-| Tablet (md) | Side-by-side with smaller proportions |
-| Mobile (sm) | Stacked: slideshow on top, text below |
-
+## Result
+The phone number will be properly formatted as an international number (e.g., `+16475692444` or `+919876543210`) ready for any backend integration or email service.
