@@ -74,7 +74,7 @@ export default function ContactSection() {
     console.log('Full phone number:', fullPhoneNumber);
     
     try {
-      const response = await fetch('https://aozhskzhl0.execute-api.us-east-1.amazonaws.com/prod', {
+      const response = await fetch('https://aozhskzhl0.execute-api.us-east-1.amazonaws.com/prod/elvanta_resource', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
