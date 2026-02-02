@@ -8,9 +8,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
 
+// US/Canada phone validation: accepts formats like (123) 456-7890, 123-456-7890, 1234567890, +1 123 456 7890
+const phoneRegex = /^(\+1\s?)?(\(?\d{3}\)?[\s.-]?)?\d{3}[\s.-]?\d{4}$/;
+
 const contactSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
   email: z.string().trim().email('Please enter a valid email').max(255, 'Email must be less than 255 characters'),
+  phone: z.string().trim().min(1, 'Phone number is required').regex(phoneRegex, 'Please enter a valid US/Canada phone number'),
   message: z.string().trim().min(1, 'Message is required').max(1000, 'Message must be less than 1000 characters'),
 });
 
@@ -18,8 +22,8 @@ export default function ContactSection() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; message?: string }>({});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,7 +55,7 @@ export default function ContactSection() {
     
     setTimeout(() => {
       setIsSubmitted(false);
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', message: '' });
     }, 3000);
   };
 
@@ -161,6 +165,23 @@ export default function ContactSection() {
                   disabled={isSubmitting}
                 />
                 {errors.email && <span className="text-destructive text-sm mt-1 block">{errors.email}</span>}
+              </div>
+
+              <div>
+                <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
+                  Phone Number
+                </label>
+                <Input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="+1 (123) 456-7890"
+                  className="h-12 bg-background border-border focus:border-primary"
+                  disabled={isSubmitting}
+                />
+                {errors.phone && <span className="text-destructive text-sm mt-1 block">{errors.phone}</span>}
               </div>
 
               <div>
