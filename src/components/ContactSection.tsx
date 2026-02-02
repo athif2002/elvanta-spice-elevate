@@ -93,7 +93,7 @@ export default function ContactSection() {
       setIsSubmitted(true);
       toast({
         title: 'Message sent!',
-        description: `We'll contact you at ${fullPhoneNumber}`,
+        description: "We'll be in touch soon.",
       });
       
       setTimeout(() => {
