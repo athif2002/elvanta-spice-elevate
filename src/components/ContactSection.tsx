@@ -16,17 +16,27 @@ import {
 } from '@/components/ui/select';
 
 const countries = [
-  { code: 'US', dialCode: '+1', flag: '🇺🇸', name: 'United States' },
-  { code: 'CA', dialCode: '+1', flag: '🇨🇦', name: 'Canada' },
+  { code: 'US', dialCode: '+1', flag: '🇺🇸', name: 'United States', digits: 10 },
+  { code: 'CA', dialCode: '+1', flag: '🇨🇦', name: 'Canada', digits: 10 },
+  { code: 'IN', dialCode: '+91', flag: '🇮🇳', name: 'India', digits: 10 },
+  { code: 'GB', dialCode: '+44', flag: '🇬🇧', name: 'United Kingdom', digits: 10 },
+  { code: 'AU', dialCode: '+61', flag: '🇦🇺', name: 'Australia', digits: 9 },
+  { code: 'DE', dialCode: '+49', flag: '🇩🇪', name: 'Germany', digits: 11 },
+  { code: 'FR', dialCode: '+33', flag: '🇫🇷', name: 'France', digits: 9 },
+  { code: 'AE', dialCode: '+971', flag: '🇦🇪', name: 'UAE', digits: 9 },
+  { code: 'SG', dialCode: '+65', flag: '🇸🇬', name: 'Singapore', digits: 8 },
+  { code: 'JP', dialCode: '+81', flag: '🇯🇵', name: 'Japan', digits: 10 },
+  { code: 'CN', dialCode: '+86', flag: '🇨🇳', name: 'China', digits: 11 },
+  { code: 'BR', dialCode: '+55', flag: '🇧🇷', name: 'Brazil', digits: 11 },
+  { code: 'MX', dialCode: '+52', flag: '🇲🇽', name: 'Mexico', digits: 10 },
+  { code: 'ZA', dialCode: '+27', flag: '🇿🇦', name: 'South Africa', digits: 9 },
+  { code: 'NZ', dialCode: '+64', flag: '🇳🇿', name: 'New Zealand', digits: 9 },
 ];
-
-// Phone validation: 10 digits for US/Canada
-const phoneRegex = /^\d{10}$/;
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
   email: z.string().trim().email('Please enter a valid email').max(255, 'Email must be less than 255 characters'),
-  phone: z.string().trim().min(1, 'Phone number is required').regex(phoneRegex, 'Please enter a valid 10-digit phone number'),
+  phone: z.string().trim().min(1, 'Phone number is required').min(7, 'Please enter a valid phone number').max(15, 'Phone number is too long'),
   countryCode: z.string().min(1, 'Country is required'),
   message: z.string().trim().min(1, 'Message is required').max(1000, 'Message must be less than 1000 characters'),
 });
@@ -74,9 +84,11 @@ export default function ContactSection() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    // For phone, only allow digits
+    // For phone, only allow digits with dynamic max length based on country
     if (name === 'phone') {
-      const digitsOnly = value.replace(/\D/g, '').slice(0, 10);
+      const country = countries.find(c => c.code === formData.countryCode);
+      const maxDigits = country?.digits || 15;
+      const digitsOnly = value.replace(/\D/g, '').slice(0, maxDigits);
       setFormData((prev) => ({ ...prev, phone: digitsOnly }));
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
