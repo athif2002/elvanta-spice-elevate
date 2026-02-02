@@ -73,20 +73,45 @@ export default function ContactSection() {
     // Log for testing - this is the number that would be sent to backend
     console.log('Full phone number:', fullPhoneNumber);
     
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    toast({
-      title: 'Message sent!',
-      description: `We'll contact you at ${fullPhoneNumber}`,
-    });
-    
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', countryCode: 'US', message: '' });
-    }, 3000);
+    try {
+      const response = await fetch('https://aozhskzhl0.execute-api.us-east-1.amazonaws.com/prod', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: fullPhoneNumber,
+          message: formData.message,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      toast({
+        title: 'Message sent!',
+        description: `We'll contact you at ${fullPhoneNumber}`,
+      });
+      
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setFormData({ name: '', email: '', phone: '', countryCode: 'US', message: '' });
+      }, 3000);
+      
+    } catch (error) {
+      console.error('Error sending message:', error);
+      setIsSubmitting(false);
+      toast({
+        title: 'Error',
+        description: 'Failed to send message. Please try again.',
+        variant: 'destructive',
+      });
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
