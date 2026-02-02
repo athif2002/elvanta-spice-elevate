@@ -1,4 +1,4 @@
-import { Instagram, Linkedin, Phone } from 'lucide-react';
+import { Instagram, Linkedin, Phone, MapPin } from 'lucide-react';
 import logo from '@/assets/logo1.jpg';
 
 const footerLinks = [
@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12">
           {/* Brand */}
-          <div className="lg:col-span-2">
+          <div>
             <a href="#home" className="flex items-center mb-4">
               <img src={logo} alt="Elvanta Spices" className="h-16 w-auto brightness-0 invert" />
             </a>
@@ -62,6 +62,21 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+          </div>
+
+          {/* Locations */}
+          <div>
+            <h4 className="font-serif font-semibold text-lg mb-4">Our Locations</h4>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-2 text-primary-foreground/70">
+                <MapPin size={16} />
+                <span>🇮🇳 India</span>
+              </li>
+              <li className="flex items-center gap-2 text-primary-foreground/70">
+                <MapPin size={16} />
+                <span>🇨🇦 Canada</span>
+              </li>
+            </ul>
           </div>
         </div>
 
