@@ -1,110 +1,70 @@
 
-# Integrate AWS Lambda API Endpoint
+# Add Locations Section to Footer
 
 ## Overview
-Connect the contact form to the AWS Lambda API endpoint at `https://aozhskzhl0.execute-api.us-east-1.amazonaws.com/prod` to send form submissions via email using Amazon SES.
+Add India and Canada as the areas of operations in the footer, displaying them as business locations at the bottom of the page.
 
 ## Current State
-- The form currently simulates submission with a `setTimeout` (line 77)
-- Form data includes: `name`, `email`, `phone`, `countryCode`, `message`
-- The `fullPhoneNumber` is already being constructed by combining dial code with phone digits
+The footer currently has:
+- Brand section with logo and tagline (spans 2 columns)
+- Quick Links section
+- Social media links section
+- Bottom bar with copyright
+
+The grid is set up as 4 columns on large screens.
 
 ## Changes Required
 
-### File: `src/components/ContactSection.tsx`
+### File: `src/components/Footer.tsx`
 
-Replace the simulated submission with an actual API call:
+1. **Import MapPin icon** from lucide-react to visually represent locations
 
-1. **Remove the simulated delay** (line 76-77)
+2. **Add a new "Our Locations" section** in the grid with:
+   - India with a flag emoji or icon
+   - Canada with a flag emoji or icon
+   - Brief text indicating these are the areas of operations
 
-2. **Add the fetch call to the Lambda endpoint** with:
-   - Method: `POST`
-   - Headers: `Content-Type: application/json`
-   - Body: JSON containing `name`, `email`, `phone` (full international number), and `message`
+3. **Adjust grid layout** - The current layout has Brand (2 cols), Quick Links (1 col), Social (1 col). We can:
+   - Add the locations section to the existing grid
+   - Or place it in the bottom bar area
 
-3. **Add error handling** with try/catch to:
-   - Show error toast if the API call fails
-   - Reset the submitting state on error
-   - Log the error for debugging
+## Implementation Approach
 
-## Code Changes
+Add a new column to the footer grid for locations:
 
-The `handleSubmit` function will be updated from:
-
-```typescript
-// Simulate form submission
-await new Promise((resolve) => setTimeout(resolve, 1500));
-
-setIsSubmitting(false);
-setIsSubmitted(true);
-toast({
-  title: 'Message sent!',
-  description: `We'll contact you at ${fullPhoneNumber}`,
-});
+```tsx
+{/* Locations */}
+<div>
+  <h4 className="font-serif font-semibold text-lg mb-4">Our Locations</h4>
+  <ul className="space-y-3">
+    <li className="flex items-center gap-2 text-primary-foreground/70">
+      <MapPin size={16} />
+      <span>India</span>
+    </li>
+    <li className="flex items-center gap-2 text-primary-foreground/70">
+      <MapPin size={16} />
+      <span>Canada</span>
+    </li>
+  </ul>
+</div>
 ```
 
-To:
+## Grid Adjustment
 
-```typescript
-try {
-  const response = await fetch('https://aozhskzhl0.execute-api.us-east-1.amazonaws.com/prod', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      name: formData.name,
-      email: formData.email,
-      phone: fullPhoneNumber,
-      message: formData.message,
-    }),
-  });
+To accommodate the new section, we'll adjust the Brand section to span only 1 column on large screens, giving us:
+- Brand (1 col)
+- Quick Links (1 col)
+- Social (1 col)
+- Locations (1 col)
 
-  if (!response.ok) {
-    throw new Error('Failed to send message');
-  }
+This creates a balanced 4-column layout on desktop.
 
-  setIsSubmitting(false);
-  setIsSubmitted(true);
-  toast({
-    title: 'Message sent!',
-    description: `We'll contact you at ${fullPhoneNumber}`,
-  });
-  
-  setTimeout(() => {
-    setIsSubmitted(false);
-    setFormData({ name: '', email: '', phone: '', countryCode: 'US', message: '' });
-  }, 3000);
-  
-} catch (error) {
-  console.error('Error sending message:', error);
-  setIsSubmitting(false);
-  toast({
-    title: 'Error',
-    description: 'Failed to send message. Please try again.',
-    variant: 'destructive',
-  });
-}
-```
+## Visual Result
 
-## Data Sent to Lambda
-
-The API will receive:
-
-| Field | Value | Example |
-|-------|-------|---------|
-| name | User's full name | "John Doe" |
-| email | User's email | "john@example.com" |
-| phone | Full international number | "+919876543210" |
-| message | User's message | "I'm interested in bulk orders..." |
-
-## Important Note on CORS
-
-Make sure your AWS Lambda function handles CORS properly. It should:
-1. Handle `OPTIONS` preflight requests
-2. Return these headers on all responses:
-   - `Access-Control-Allow-Origin: *`
-   - `Access-Control-Allow-Headers: Content-Type`
-   - `Access-Control-Allow-Methods: POST, OPTIONS`
-
-If you get CORS errors after deployment, you'll need to update the Lambda function to include proper CORS handling as discussed earlier.
+The footer will now show:
+| Brand + Tagline | Quick Links | Connect With Us | Our Locations |
+|-----------------|-------------|-----------------|---------------|
+| Logo            | Home        | Social icons    | India         |
+| Description     | Products    |                 | Canada        |
+|                 | Our Story   |                 |               |
+|                 | Contact     |                 |               |
