@@ -70,8 +70,6 @@ export default function ContactSection() {
     const selectedCountry = countries.find(c => c.code === formData.countryCode);
     const fullPhoneNumber = `${selectedCountry?.dialCode}${formData.phone}`;
     
-    // Log for testing - this is the number that would be sent to backend
-    console.log('Full phone number:', fullPhoneNumber);
     
     try {
       const response = await fetch('https://aozhskzhl0.execute-api.us-east-1.amazonaws.com/prod/elvanta_resource', {
