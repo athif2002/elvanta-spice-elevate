@@ -1,20 +1,13 @@
 
-# Update API Endpoint URL
 
-## Overview
-Update the AWS Lambda API endpoint in the contact form to use the new resource path.
+## Update Favicon to Elvanta Spices Logo
 
-## Change Required
+Replace the default Lovable favicon with the Elvanta Spices logo.
 
-### File: `src/components/ContactSection.tsx`
+### Steps
 
-**Line 77** - Update the fetch URL from:
-```typescript
-'https://aozhskzhl0.execute-api.us-east-1.amazonaws.com/prod'
-```
-to:
-```typescript
-'https://aozhskzhl0.execute-api.us-east-1.amazonaws.com/prod/elvanta_resource'
-```
+1. **Copy the logo** from `src/assets/logo.jpg` to `public/favicon.jpg`
+2. **Update `index.html`** to reference the new favicon:
+   - Change `<link rel="icon" type="image/png" href="/favicon.png" />` to `<link rel="icon" type="image/jpeg" href="/favicon.jpg" />`
+   - Also update the Open Graph and Twitter image meta tags to use the Elvanta logo instead of the Lovable placeholder
 
-This is a single-line change that updates the API endpoint to the correct resource path.
