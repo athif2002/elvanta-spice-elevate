@@ -177,6 +177,7 @@ export default function ContactSection() {
                   </a>
                 </div>
               </div>
+              {/* Phone numbers temporarily hidden
               <div className="flex items-center gap-4">
                 <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary">
                   <Phone size={20} />
@@ -217,6 +218,16 @@ export default function ContactSection() {
                   >
                     +1 437 606 7327
                   </a>
+                </div>
+              </div>
+              */}
+              <div className="flex items-center gap-4">
+                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary">
+                  <Phone size={20} />
+                </div>
+                <div>
+                  <span className="block text-sm text-muted-foreground">Phone</span>
+                  <span className="text-foreground font-medium">Coming soon</span>
                 </div>
               </div>
             </div>
